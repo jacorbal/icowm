@@ -763,6 +763,13 @@ void ccmd_client_fullscreen(client_td *client)
      * content back where it is now */
     client_native_border_rebase(client, 0u);
 
+    /* Published before the geometry, since a client told it is full
+     * screen only after being resized to fill it (e.g., one built on
+     * SDL3) takes that size for its windowed one, and gives it back on
+     * leaving full screen */
+    client->properties.state |= (uint16_t) CLIENT_STATE_FULLSCREEN;
+    ccmd_client_sync_states(client);
+
     /* Resized to fill the screen FIRST, before the content window below
      * (when there is a separate one, i.e., 'target' is the frame).  The
      * reverse order leaves a real, if brief, window between the two
@@ -833,7 +840,6 @@ void ccmd_client_fullscreen(client_td *client)
      * frame until an unrelated event forces a fresh redraw. */
     client_send_synthetic_configure_notify(xcb_connection_get(), client);
 
-    client->properties.state |= (uint16_t) CLIENT_STATE_FULLSCREEN;
     (void) clock_gettime(CLOCK_MONOTONIC,
             &client->fullscreen_transition_time);
 
