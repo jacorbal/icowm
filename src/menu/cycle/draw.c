@@ -266,11 +266,14 @@ static struct geometry_s s_mi_cycle_preview_outline_geom(
      * width from the position as well would start the outline one
      * border width above and to the left of the window. */
     if (!client_is_decorated(client) || client->frame == 0) {
-        /* Asked with 'ignore_frame' set, since what is wanted is the
-         * width actually drawn on this client's window, and with
-         * the active style, which is what a client being cycled to is
-         * wearing by the time the outline goes around it. */
-        const uint32_t bw = client_border_width(client, true, true);
+        /* The width this client's own window is actually wearing right
+         * now, not the one its theme and focus state would ask for:
+         * the render pass draws no border at all on a fullscreen
+         * client, whatever the theme says (see 'render/desktop.c'), so
+         * a fullscreen window outlined against the theme's width grew
+         * by a border that is not there, putting the bottom and right
+         * strips past the screen's own edge and out of sight. */
+        const uint32_t bw = client_native_border_width(client);
 
         geom = client->layout.geometry.cur;
         geom.dim.w += 2u * bw;
