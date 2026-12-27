@@ -73,8 +73,8 @@ void ci_config_systray_load(cJSON *json,
  *
  * @return Parsed icon placement policy enumeration value
  *
- * @note Supported values are @c bottom, @c top, @c left, @c right, and
- *       @c smart
+ * @note Supported values are @c bottom, @c top, @c left, @c right,
+ *       @c smart, @c in-place and @c in-place-corner
  * @note Implemented in @c config/base/parse.c
  * @note Complexity: @e O(n), where @e n is the length of @p value
  */

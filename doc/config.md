@@ -932,26 +932,38 @@ Controls how iconified windows are laid out on the desktop.
 
 Accepted icon placement values:
 
-| Value        | Behavior                                                    |
-|--------------|-------------------------------------------------------------|
-| `"bottom"`   | Icons fill the bottom row of the screen from left to right. |
-| `"top"`      | Icons fill the top row from left to right.                  |
-| `"left"`     | Icons fill the left column from top to bottom.              |
-| `"right"`    | Icons fill the right column from top to bottom.             |
-| `"smart"`    | Icons are placed in the first available free slot.          |
-| `"in-place"` | Each icon appears over its window's top-left corner.        |
+| Value               | Behavior                                                          |
+|---------------------|-------------------------------------------------------------------|
+| `"bottom"`          | Icons fill the bottom row of the screen from left to right.       |
+| `"top"`             | Icons fill the top row from left to right.                        |
+| `"left"`            | Icons fill the left column from top to bottom.                    |
+| `"right"`           | Icons fill the right column from top to bottom.                   |
+| `"smart"`           | Icons are placed in the first available free slot.                |
+| `"in-place"`        | Each icon appears over its window's top-left corner.              |
+| `"in-place-corner"` | Each icon appears over the window corner nearest a screen corner. |
 
 Under `"in-place"` an icon takes the spot the window itself occupied, so
 iconifying looks like the window turning into its icon rather than the
-icon appearing somewhere else.  When another icon already sits there,
-spots are tried outward from that corner a grid step at a time, nearest
-first, so a taken corner costs the icon as little distance from its
-window as the desktop allows.  On a desktop crowded enough that nothing
-near the corner is free, `"smart"` answers instead.
+icon appearing somewhere else.  The corner it lands on is always the
+window's top-left one, whatever the window's position.  When another
+icon already sits there, spots are tried outward from that corner a grid
+step at a time, nearest first, so a taken corner costs the icon as
+little distance from its window as the desktop allows.  On a desktop
+crowded enough that nothing near the corner is free, `"smart"` answers
+instead.
 
-The four edge policies count their slots from a screen edge; this one
-counts from wherever the window happened to be, so its icons do not line
-up with theirs.
+`"in-place-corner"` behaves the same way in every respect but which
+corner of the window the icon is laid on: whichever one faces the nearer
+screen corner, decided for each axis on its own by the half of the
+screen the window's center falls in.  A window in the lower right of the
+screen therefore collapses onto its lower right corner rather than
+moving up and left to its top-left one, so icons gather toward the edges
+the windows were already closest to instead of toward the middle of the
+desktop.
+
+The four edge policies count their slots from a screen edge; these two
+count from wherever the window happened to be, so their icons do not
+line up with theirs.
 
 ```json
 "icons": {
@@ -2798,7 +2810,7 @@ not merely refuse to act.
 | `windows.placement.monitor`              | string or integer | `"pointer"`                   | Same as `config.json`'s `windows.placement.monitor`: which physical monitor a placement decision targets, on a stage with more than one. |
 | `windows.placement.group-related`        | boolean           | `false`                       | Same as `config.json`'s `windows.placement.group-related`: cluster windows of the same application together. |
 | `icons.show-geom`                        | boolean           | `false`                       | Same as `config.json`'s `icons.show-geom`: shows the exact size in the center of the icon while resizing. |
-| `icons.placement.policy`                 | string            | `"smart"`                     | Same as `config.json`'s `icons.placement.policy`: `top`, `bottom`, `left`, `right`, or `smart`. |
+| `icons.placement.policy`                 | string            | `"smart"`                     | Same as `config.json`'s `icons.placement.policy`: `top`, `bottom`, `left`, `right`, `smart`, `in-place`, or `in-place-corner`. |
 | `systray`                                | object            | *see* §10.2                   | The entire `systray` object, in the same shape as `config.json`'s §2.9, with the two exceptions in §10.2. |
 | `shutdown.timeout-seconds`               | integer           | `15`                          | Same as `config.json`'s `shutdown.timeout-seconds`. |
 | `shutdown.enable-emergency-shortcut`     | boolean           | `true`                        | Same as `config.json`'s `shutdown.enable-emergency-shortcut`, albeit enabled by default in this mode. |

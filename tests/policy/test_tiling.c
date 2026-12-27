@@ -363,6 +363,94 @@ static void s_test_icon_in_place_without_anchor_is_smart(void)
 }
 
 
+/* CONFIG_ICON_PLACEMENT_IN_PLACE_CORNER lays the icon on the window's
+ * lower right corner when the window's center falls in the lower right
+ * of the screen, rather than on the top-left corner the anchor names */
+static void s_test_icon_in_place_corner_takes_lower_right(void)
+{
+    client_td client;
+    config_td config;
+    struct position_s anchor = { 500, 400 };
+    struct position_s out_pos = { 0, 0 };
+
+    memset(&client, 0, sizeof(client));
+    memset(&config, 0, sizeof(config));
+    client.config = &config;
+    client.layout.geometry.cur.dim.w = 200u;
+    client.layout.geometry.cur.dim.h = 120u;
+
+    place_icon_apply(&client, NULL,
+            CONFIG_ICON_PLACEMENT_IN_PLACE_CORNER,
+            (struct dimensions_s) { 32u, 32u },
+            (struct dimensions_s) { 800u, 600u }, &anchor, &out_pos);
+
+    TAP_EQ_INT(out_pos.x, 668, "IN_PLACE_CORNER aligns the icon's right" \
+            " edge with the window's when the window is to the right");
+    TAP_EQ_INT(out_pos.y, 488, "IN_PLACE_CORNER aligns the icon's" \
+            " bottom edge with the window's when the window is below");
+}
+
+
+/* CONFIG_ICON_PLACEMENT_IN_PLACE_CORNER decides each axis on its own,
+ * so a window to the right but above takes the window's top-right
+ * corner, not its lower right one */
+static void s_test_icon_in_place_corner_decides_each_axis(void)
+{
+    client_td client;
+    config_td config;
+    struct position_s anchor = { 500, 80 };
+    struct position_s out_pos = { 0, 0 };
+
+    memset(&client, 0, sizeof(client));
+    memset(&config, 0, sizeof(config));
+    client.config = &config;
+    client.layout.geometry.cur.dim.w = 200u;
+    client.layout.geometry.cur.dim.h = 120u;
+
+    place_icon_apply(&client, NULL,
+            CONFIG_ICON_PLACEMENT_IN_PLACE_CORNER,
+            (struct dimensions_s) { 32u, 32u },
+            (struct dimensions_s) { 800u, 600u }, &anchor, &out_pos);
+
+    TAP_EQ_INT(out_pos.x, 668,
+            "IN_PLACE_CORNER still shifts x for a window to the right");
+    TAP_EQ_INT(out_pos.y, 80, "IN_PLACE_CORNER leaves y on the anchor" \
+            " for a window in the upper half");
+}
+
+
+/* CONFIG_ICON_PLACEMENT_IN_PLACE_CORNER with the window in the upper
+ * left of the screen has no corner to move to, so it answers exactly
+ * as CONFIG_ICON_PLACEMENT_IN_PLACE does */
+static void s_test_icon_in_place_corner_matches_in_place(void)
+{
+    client_td client;
+    config_td config;
+    struct position_s anchor = { 100, 80 };
+    struct position_s corner_pos = { 0, 0 };
+    struct position_s in_place_pos = { 0, 0 };
+
+    memset(&client, 0, sizeof(client));
+    memset(&config, 0, sizeof(config));
+    client.config = &config;
+    client.layout.geometry.cur.dim.w = 200u;
+    client.layout.geometry.cur.dim.h = 120u;
+
+    place_icon_apply(&client, NULL, CONFIG_ICON_PLACEMENT_IN_PLACE,
+            (struct dimensions_s) { 32u, 32u },
+            (struct dimensions_s) { 800u, 600u }, &anchor, &in_place_pos);
+    place_icon_apply(&client, NULL,
+            CONFIG_ICON_PLACEMENT_IN_PLACE_CORNER,
+            (struct dimensions_s) { 32u, 32u },
+            (struct dimensions_s) { 800u, 600u }, &anchor, &corner_pos);
+
+    TAP_EQ_INT(corner_pos.x, in_place_pos.x,
+            "IN_PLACE_CORNER matches IN_PLACE's x in the upper left");
+    TAP_EQ_INT(corner_pos.y, in_place_pos.y,
+            "IN_PLACE_CORNER matches IN_PLACE's y in the upper left");
+}
+
+
 /* CONFIG_ICON_PLACEMENT_SMART steers away from a visible window
  * sitting exactly on top of slot 0, picking a different, cheaper
  * slot instead */
@@ -515,7 +603,7 @@ static void s_test_avoid_systray_clamps_to_workarea(void)
 
 int main(void)
 {
-    TAP_PLAN(31);
+    TAP_PLAN(37);
 
     s_test_icon_guards();
     s_test_icon_bottom_first_slot();
@@ -527,6 +615,9 @@ int main(void)
     s_test_icon_in_place_uses_anchor();
     s_test_icon_in_place_clamps_anchor();
     s_test_icon_in_place_without_anchor_is_smart();
+    s_test_icon_in_place_corner_takes_lower_right();
+    s_test_icon_in_place_corner_decides_each_axis();
+    s_test_icon_in_place_corner_matches_in_place();
     s_test_icon_smart_avoids_visible_window();
     s_test_avoid_systray_null_guards();
     s_test_avoid_systray_no_overlap();

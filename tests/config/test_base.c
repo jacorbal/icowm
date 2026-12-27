@@ -728,6 +728,21 @@ static void s_test_icons_placement_legacy_windows_location(void)
 }
 
 
+/* 'in-place-corner' parses to its own policy and not to the plain
+ * 'in-place' one it shares a prefix with */
+static void s_test_icons_placement_in_place_corner(void)
+{
+    struct config_base_s base;
+    struct config_desktop_s desktop;
+
+    s_load("{\"icons\": {\"placement\": {\"policy\":"
+            " \"in-place-corner\"}}}", &base, &desktop);
+    TAP_EQ_INT(base.icons.placement_policy,
+            CONFIG_ICON_PLACEMENT_IN_PLACE_CORNER,
+            "icons.placement.policy: in-place-corner");
+}
+
+
 /* Every 'pan-' key of the viewport section loads, and each keeps its
  * own default when absent: they all describe panning, so they live
  * with the viewport rather than scattered across 'icons' and
@@ -1026,7 +1041,7 @@ static void s_test_overlay_section_loads(void)
 
 int main(void)
 {
-    TAP_PLAN(125);
+    TAP_PLAN(126);
 
     s_test_missing_file();
     s_test_screens_flat_shape();
@@ -1062,6 +1077,7 @@ int main(void)
     s_test_icons_placement_modern_object_form();
     s_test_icons_placement_bare_string_form();
     s_test_icons_placement_legacy_windows_location();
+    s_test_icons_placement_in_place_corner();
     s_test_viewport_pan_keys_load();
     s_test_desktop_behavior();
     s_test_systray_representative_fields();

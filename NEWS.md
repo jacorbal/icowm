@@ -3,6 +3,27 @@ News for IcoWM
 
 What each release brought, newest first.
 
+`icowm_1.0.2` ("'ovelya")
+-------------------------
+
+### December 27, 2026
+
+- **RELEASED.**  Version 1.0.2 (codename: "'ovelya"), after Christmas at
+  exactly 23:23:23 UTC
+- **ADDED.**  `in-place-corner`, an icon placement policy that lays each
+  icon on whichever corner of its window faces the nearer screen corner
+  instead of always on the top-left one, so a window in the lower right
+  collapses onto its lower right corner rather than moving up and left
+  into the middle of the desktop
+- **FIXED.**  The cycle outline on an undecorated fullscreen window,
+  whose bottom and right strips fell past the screen's own edge because
+  the outline grew by a border the render pass does not draw under
+  fullscreen
+- **FIXED.**  The accepted icon placement values in the
+  restricted-memory table of `doc/config.md` and in the icon placement
+  parser's documentation, both of which left `in-place` out
+- **FIXED.**  The comment calling `bottom` the default icon placement
+  policy, which has long been `smart`
 
 `icowm_1.0.1` ("'ovelya")
 -------------------------
@@ -12,10 +33,8 @@ What each release brought, newest first.
 - **RELEASED.**  Version 1.0.1 (codename: "'ovelya") released as the
   autumnal equinox raises its head above the horizon at precisely
   00:05:38 UTC
-
 - **DOCUMENTATION.**  Wiki page on GitHub:
   <https://github.com/jacorbal/icowm/wiki>
-
 - **PROMOTED.**  From `1.0.1-rc.3` to stable
 
 
@@ -24,7 +43,8 @@ What each release brought, newest first.
 
 ### September 20, 2026
 
-- **NOMENCLATURE.**  Rename IPC command and event names under one uniform scheme
+- **NOMENCLATURE.**  Rename IPC command and event names under one
+  uniform scheme
 
 ### September 19, 2026
 

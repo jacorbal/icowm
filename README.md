@@ -7,14 +7,14 @@ for inactive windows, placing a significant emphasis on the utilization
 of iconification (iconization) in a manner reminiscent of traditional
 TWM aesthetics, but with a modern touch.
 
-  - Current version: 1.0.1 ("*'ovelya*")
+  - Current version: 1.0.2 ("*'ovelya*")
 
-[![Version](https://img.shields.io/badge/version-1.0.1-blue.svg)](https://github.com/jacorbal/icowm)
+[![Version](https://img.shields.io/badge/version-1.0.2-blue.svg)](https://github.com/jacorbal/icowm)
 [![License: ISC](https://img.shields.io/badge/license-ISC-blue.svg)](LICENSE)
 [![Issues](https://img.shields.io/github/issues/jacorbal/icowm?label=issues)](https://github.com/jacorbal/icowm/issues)
 
-[![Screenshot 1: IcoWM 1.0.1](doc/scrot/icowm_1.0.1_a-800.png)](doc/scrot/icowm_1.0.1_a.png)
-[![Screenshot 2: IcoWM 1.0.1](doc/scrot/icowm_1.0.1_b-800.png)](doc/scrot/icowm_1.0.1_b.png)
+[![Screenshot 1: IcoWM](doc/scrot/icowm_1.0.1_a-800.png)](doc/scrot/icowm_1.0.1_a.png)
+[![Screenshot 2: IcoWM](doc/scrot/icowm_1.0.1_b-800.png)](doc/scrot/icowm_1.0.1_b.png)
 
 Basic features are:
 
@@ -168,9 +168,10 @@ Basic features are:
     Rather than modern minimization to a crowded taskbar, the window is
     iconified upon the desktop in the traditional manner of TWM.  Icon
     placement follows a configurable policy: a top or bottom row, a left
-    or right column, the smart choice of the first free slot, or
-    *in-place*, whereby the icon appears over the very corner the window
-    itself occupied.
+    or right column, the smart choice of the first free slot, or one of
+    the two *in-place* policies, whereby the icon appears over the very
+    corner the window itself occupied, either its top-left one or
+    whichever of the four faces the nearer screen corner.
 
   - **Scratchpad.**
     A single dedicated client, any graphical program, launched on demand

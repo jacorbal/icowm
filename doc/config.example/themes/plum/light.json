@@ -4,20 +4,17 @@
     "-creation-date": "Tue Aug 25 21:21:00 UTC 2026",
     "-modified-date": "Tue Aug 25 21:21:00 UTC 2026",
     "-notes": "Muted purple with an amber accent; the amber cycling frame carries a long way over it.  Text 9.5:1 on active and 8.6:1 on inactive, window frames 4.4:1 and the cycling frame 3.6:1 on the desktop.",
-
     "desktop": {
         "color": {
             "background": "#8E7A93"
         }
     },
-
     "cycle": {
         "border": {
             "color": "#45210A",
             "width": 4
         }
     },
-    
     "window": {
         "is-decorated": true,
         "active": {
@@ -62,7 +59,6 @@
             }
         }
     },
-    
     "icon": {
         "is-captioned": true,
         "show-hints": true,
@@ -92,7 +88,6 @@
             "font": "fixed"
         }
     },
-    
     "menu": {
         "opacity": 100,
         "show-pixmaps": true,
@@ -146,7 +141,6 @@
             "font": "fixed"
         }
     },
-    
     "dialog": {
         "opacity": 100,
         "border": {
@@ -196,7 +190,6 @@
             }
         }
     },
-
     "overlay": {
         "opacity": 100,
         "font": "fixed",
@@ -209,7 +202,6 @@
             "foreground": "#4A3A4E"
         }
     },
-    
     "systray": {
         "opacity": 100,
         "font": "fixed bold",
@@ -231,7 +223,6 @@
             "valign": "center"
         }
     },
-
     "search": {
         "input": {
             "font": "fixed bold",
@@ -259,7 +250,6 @@
             "width": 2
         }
     },
-
     "prompt": {
         "label": {
             "font": "fixed bold",
@@ -280,14 +270,12 @@
             "width": 2
         }
     },
-
     "scratchpad": {
         "border": {
             "color": "#241629",
             "width": 2
         }
     },
-
     "xsettings": {
         "dpi": 96,
         "is-enabled": false,

@@ -4,9 +4,9 @@
 .\" This file is licensed under the 'ISC License'.
 .\" Read the 'LICENSE' file in the root of this repository for details.
 .\"
-.Dd September 23, 2026
+.Dd December 27, 2026
 .Dt ICOWM 5
-.Os IcoWM 1.0.1
+.Os IcoWM 1.0.2
 .Sh NAME
 .Nm config.json
 .Nd base configuration file for IcoWM
@@ -302,23 +302,34 @@ and
 .Ql right
 fill the named edge in order,
 .Ql smart
-takes the first free slot, and
+takes the first free slot,
 .Ql in-place
-puts each icon over the top-left corner of the window it came from.
+puts each icon over the top-left corner of the window it came from, and
+.Ql in-place-corner
+puts it over whichever corner of that window faces the nearer screen
+corner.
 .Pp
-Under
-.Ql in-place
-iconifying looks like the window turning into its icon rather than the
-icon appearing somewhere else.
+Under either of the two in-place policies iconifying looks like the
+window turning into its icon rather than the icon appearing somewhere
+else.
 When another icon already sits on that corner, spots are tried outward
 from it a grid step at a time, nearest first, so a taken corner costs
 the icon as little distance from its window as the desktop allows.
 On a desktop crowded enough that nothing near the corner is free,
 .Ql smart
 answers instead.
-The four edge policies count their slots from a screen edge while this
-one counts from wherever the window was, so their icons do not line up
+The four edge policies count their slots from a screen edge while these
+two count from wherever the window was, so their icons do not line up
 with each other.
+.Pp
+The corner the icon lands on is the only difference between the two.
+.Ql in-place
+always takes the window's top-left one, whatever the window's position,
+while
+.Ql in-place-corner
+decides each axis on its own by the half of the screen the window's
+center falls in, so a window in the lower right of the screen collapses
+onto its lower right corner instead of moving up and left.
 .Pp
 The older
 .Ic windows.icons.placement

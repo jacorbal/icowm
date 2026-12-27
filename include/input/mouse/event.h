@@ -43,7 +43,7 @@
  * press is that question's answer and never a click on anything the
  * rest would go on to resolve.
  *
- * @param wm Window manager instance, needed only for the
+ * @param wm         Window manager instance, needed only for the
  *                   root-window right-click's root menu
  * @param connection XCB connection
  * @param stages     All managed stages (for lookup and focus)
@@ -65,8 +65,8 @@ void mouse_handle_press(wm_td *wm, xcb_connection_t *connection,
  * @param connection XCB connection
  * @param stages     All managed stages (for lookup and focus on
  *                   icon-click restore)
- * @param event  Button-release event
- * @param config Active configuration
+ * @param event      Button-release event
+ * @param config     Active configuration
  *
  * @note Complexity: @e O(1)
  */

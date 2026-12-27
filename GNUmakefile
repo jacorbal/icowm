@@ -13,12 +13,12 @@
 PROJECT_NAME_PROG = icowm
 PROJECT_NAME_SHORT = "IcoWM"
 PROJECT_NAME_LONG = "Iconifying Window Manager for X11"
-PROJECT_VERSION = "1.0.1"
+PROJECT_VERSION = "1.0.2"
 PROJECT_VERSION_CODENAME = "'ovelya"
 LICENSE = "ISC License"
 COPYRIGHT = "Copyright (c) 2026"
 AUTHOR = "J. A. Corbal"
-RELEASE_DATE = "20260923"
+RELEASE_DATE = "20261227"
 
 
 ## Directories

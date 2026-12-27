@@ -59,7 +59,7 @@ bool urgency_blink_is_on(void);
  *
  * @param stages All managed stages
  * @param config Active configuration; a @c NULL falls back to the
- *                 built-in and never sounds a bell
+ *               built-in and never sounds a bell
  *
  * @note The bell depends on the configuration of XBell
  * @note Complexity: @e O(n), where @e n is the total number of
@@ -75,7 +75,7 @@ void urgency_blink_tick(list_td *stages, const config_td *config);
  *
  * @param config Active configuration; a @c NULL falls back to the
  *               built-in @c WM_URGENCY_BLINK_INTERVAL_MS
- *               (defs/urgency.h)
+ *               (@c defs/urgency.h)
  *
  * @return Milliseconds until the next phase change, or @c -1 when no
  *         client is currently urgent (as of the most recent

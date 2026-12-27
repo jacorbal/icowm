@@ -6,9 +6,9 @@
  *
  * @author J. A. Corbal <jacorbal@gmail.com>
  *
- * @date Wed Sep 23 00:05:38 UTC 2026
+ * @date Wed Dec 27 23:23:23 UTC 2026
  *
- * @version 1.0.1 ("'ovelya")
+ * @version 1.0.2 ("'ovelya")
  * @copyright Copyright (c) 2026, J. A. Corbal.
  *            ISC License, whose text is at
  *            opensource.org/license/isc-license-txt

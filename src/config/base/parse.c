@@ -441,6 +441,9 @@ enum config_icon_placement_e ci_config_parse_icon_placement(
     if (safe_strcmp(value_norm, "in-place") == 0) {
         return CONFIG_ICON_PLACEMENT_IN_PLACE;
     }
+    if (safe_strcmp(value_norm, "in-place-corner") == 0) {
+        return CONFIG_ICON_PLACEMENT_IN_PLACE_CORNER;
+    }
 
     return CONFIG_ICON_PLACEMENT_SMART;
 }

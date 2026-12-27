@@ -106,7 +106,7 @@ bool place_window_manual(const wm_td *wm, stage_td *stage,
  * @param client     Client being placed
  * @param cursor     Shape the pointer takes while the question is
  *                   open, or @c XCB_NONE to leave it as it is
- * @param done What finishes the map once the position settles
+ * @param done       What finishes the map once the position settles
  *
  * @return @c true when the window was taken, meaning the caller must
  *         not finish the map itself

@@ -43,8 +43,8 @@
  * client's blink-phase change, without forcing every other client
  * on the same desktop to repaint along with it.
  *
- * @param desktop Desktop the client belongs to
- * @param client  Client to render; assumed non-null and not
+ * @param desktop    Desktop the client belongs to
+ * @param client     Client to render; assumed non-null and not
  *                   currently hidden
  * @param is_current Whether @p desktop is the stage's currently
  *                   displayed desktop

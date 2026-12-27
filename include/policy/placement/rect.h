@@ -45,9 +45,9 @@
  * @param bound_x     Right edge the growth may not pass
  * @param bound_y     Bottom edge the same
  * @param tray_rect   Tray rectangle to treat as an obstacle, or
- *                     @c NULL when the tray does not reserve space
- * @param out_w Receives the width reached
- * @param out_h Receives the height reached
+ *                    @c NULL when the tray does not reserve space
+ * @param out_w       Receives the width reached
+ * @param out_h       Receives the height reached
  *
  * @note Complexity: @e O(n), where @e n is the number of clients on
  *       @p desktop

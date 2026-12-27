@@ -39,9 +39,11 @@
  *
  * Chooses an X/Y coordinate for @p client's icon window according to
  * @p policy, the current screen dimensions, and the positions of
- * already-placed icon windows on @p desktop.  Five of the six policies
- * count slots from a screen edge; the sixth counts outward from
- * @p anchor, the corner the window itself occupied.
+ * already-placed icon windows on @p desktop.  Five of the seven
+ * policies count slots from a screen edge.  The other two count outward
+ * from @p anchor, the top-left corner the window itself occupied, and
+ * @c CONFIG_ICON_PLACEMENT_IN_PLACE_CORNER reads @p client's own size
+ * as well, to work the window's other corners out from it.
  *
  * Every coordinate here, in and out, is relative to (0, 0) and bounded
  * by @p screen_dim.  It is the caller that knows which monitor within
@@ -50,26 +52,26 @@
  * a root coordinate.  @p anchor has to arrive already converted into
  * that same space for the same reason.
  *
- * @param client Pointer to the client being iconified (must not be
+ * @param client     Pointer to the client being iconified (must not be
  *                   null)
- * @param desktop Desktop to inspect for existing icon positions;
+ * @param desktop    Desktop to inspect for existing icon positions;
  *                   may be null (treated as empty desktop)
  * @param policy     Icon placement policy from configuration
  * @param icon_dim   Icon window's width/height, in pixels
  * @param screen_dim Screen dimensions, in pixels
- * @param anchor     Corner the window itself occupied, which
- *                   @c CONFIG_ICON_PLACEMENT_IN_PLACE places over, in
- *                   the same space as @p out_pos; null when the caller
- *                   has none to offer, which sends that policy to the
- *                   smart search instead
- * @param out_pos Output X/Y coordinate
+ * @param anchor     Top-left corner the window itself occupied, which
+ *                   the two in-place policies work their candidates out
+ *                   from, in the same space as @p out_pos; null when
+ *                   the caller has none to offer, which sends those
+ *                   policies to the smart search instead
+ * @param out_pos    Output X/Y coordinate
  *
- * @note Read by @c CONFIG_ICON_PLACEMENT_IN_PLACE alone; the five
+ * @note Read by the two in-place policies alone; the five
  *       edge-anchored policies have no use for where the window was
  * @note Complexity: @e O(n), where @e n is the number of iconified
  *       clients already placed on @p desktop, and @e O(r * n) under
- *       @c CONFIG_ICON_PLACEMENT_IN_PLACE, where @e r is the number
- *       of spots tried outward from @p anchor
+ *       either in-place policy, where @e r is the number of spots
+ *       tried outward from @p anchor
  */
 void place_icon_apply(const client_td *client, desktop_td *desktop,
         enum config_icon_placement_e policy,
@@ -100,14 +102,14 @@ void place_icon_apply(const client_td *client, desktop_td *desktop,
  * the tray's height leaves less room than the icon and its gap
  * together need.
  *
- * @param io_x Icon's proposed X position; read but never adjusted
+ * @param io_x     Icon's proposed X position; read but never adjusted
  *                 by this function (the tray's width is not
  *                 currently used to also push horizontally).  Kept as
  *                 its separate, @c const-qualified parameter
  *                 rather than folded into a @c struct position_s
  *                 alongside @p io_y, so this read-only guarantee stays
  *                 compiler-enforced rather than merely documented
- * @param io_y Icon's proposed Y position; read, and overwritten
+ * @param io_y     Icon's proposed Y position; read, and overwritten
  *                 with the adjusted position if pushed
  * @param icon_dim Icon's width/height, in pixels
  * @param tray     Tray's current rectangle

@@ -83,9 +83,9 @@
  *                     @p icon_w / @p icon_h the same way the
  *                     candidate's on-screen footprint is grown by
  *                     it elsewhere in this file
- * @param occ_x     Occupied rectangles' left edges
- * @param occ_y     Occupied rectangles' top edges
- * @param occ_count Number of entries in @p occ_x / @p occ_y
+ * @param occ_x        Occupied rectangles' left edges
+ * @param occ_y        Occupied rectangles' top edges
+ * @param occ_count    Number of entries in @p occ_x / @p occ_y
  *
  * @return @c true if the candidate rectangle overlaps any occupied one
  *
@@ -178,7 +178,7 @@ static void s_icon_occupied_visit(client_td *client, void *data)
  * never disagree about what a given slot index actually means on
  * screen.
  *
- * @param policy Placement edge; @c CONFIG_ICON_PLACEMENT_SMART is
+ * @param policy       Placement edge; @c CONFIG_ICON_PLACEMENT_SMART is
  *                     not valid here (handled entirely separately)
  * @param slot         Slot index to convert
  * @param max_primary  Number of slots along the primary (edge) axis
@@ -240,14 +240,15 @@ static void s_place_icon_slot_to_pixel(enum config_icon_placement_e policy,
 
         case CONFIG_ICON_PLACEMENT_TOP:
         case CONFIG_ICON_PLACEMENT_SMART:
-        /* Never actually reached with this one: the in-place search
-         * works out its candidates from the window's corner and never
-         * asks for a slot index, and with no anchor to work from it
-         * hands over to the smart branch, which passes
+        /* Never actually reached with either of the next two: an
+         * in-place search works out its candidates from a corner of the
+         * window and never asks for a slot index, and with no anchor to
+         * work from it hands over to the smart branch, which passes
          * 'CONFIG_ICON_PLACEMENT_BOTTOM' here rather than its policy.
          * Named all the same, so '-Wswitch' keeps watching this switch
          * for a member added without a case */
         case CONFIG_ICON_PLACEMENT_IN_PLACE:
+        case CONFIG_ICON_PLACEMENT_IN_PLACE_CORNER:
             out_pos->x = (int32_t) margin +
                 (int32_t) pri * (int32_t) step_x;
             out_pos->y = (int32_t) margin +
@@ -301,7 +302,6 @@ void place_icon_apply(const client_td *client, desktop_td *desktop,
      * whose origin does not fall on a 'step_x'/'step_y' multiple of
      * this one, or a stale position momentarily left behind by a config
      * or theme change since it was last placed). */
-    occ_count = 0u;
     occupied_ctx.skip_client = client;
     occupied_ctx.xs = occ_x;
     occupied_ctx.ys = occ_y;
@@ -312,19 +312,26 @@ void place_icon_apply(const client_td *client, desktop_td *desktop,
     stacking_walk(desktop, s_icon_occupied_visit, &occupied_ctx);
     occ_count = occupied_ctx.count;
 
-    /* IN_PLACE puts the icon where the window was, so that iconifying
-     * looks like the window turning into its icon rather than the
-     * icon appearing somewhere else entirely.  Spots are tried outward
-     * from that corner a grid step at a time, nearest first, so an
-     * occupied corner costs the icon as little distance from its
-     * window as the desktop allows.
+    /* Both in-place policies put the icon where the window was, so that
+     * iconifying looks like the window turning into its icon rather
+     * than the icon appearing somewhere else entirely.  IN_PLACE lays
+     * the icon on the window's top-left corner whatever the window's
+     * position.  IN_PLACE_CORNER lays it instead on whichever corner of
+     * the window faces the nearer screen corner, so the window
+     * collapses outward, toward the edges it was already closest to,
+     * rather than always inward.  Spots are tried outward from that
+     * corner a grid step at a time, nearest first, so an occupied
+     * corner costs the icon as little distance from its window as the
+     * desktop allows.
      *
      * Candidates are not snapped to the edge grids the other policies
-     * count in: those grids start from a screen edge, this one starts
+     * count in: those grids start from a screen edge, these start
      * from wherever the window happened to be.  That is precisely why
      * 's_place_icon_rect_overlaps_any' compares real pixel footprints
      * rather than grid-cell indices; see its comment. */
-    if (policy == CONFIG_ICON_PLACEMENT_IN_PLACE && anchor != NULL) {
+    if ((policy == CONFIG_ICON_PLACEMENT_IN_PLACE ||
+                policy == CONFIG_ICON_PLACEMENT_IN_PLACE_CORNER) &&
+            anchor != NULL) {
         const int32_t limit_x = (int32_t) screen_dim.w -
             (int32_t) icon_dim.w - border_twice - (int32_t) margin;
         const int32_t limit_y = (int32_t) screen_dim.h -
@@ -335,6 +342,28 @@ void place_icon_apply(const client_td *client, desktop_td *desktop,
             (uint32_t) WM_ICON_IN_PLACE_MAX_TRIES;
         int32_t rings;
         uint32_t tries = 0u;
+
+        /* Which corner the icon is laid on, decided per axis by the
+         * half of the screen the window's center falls in.  The center
+         * and not the window's own top-left corner: a window wider than
+         * half the screen always has that corner in the left half, so
+         * the right half would never be chosen for it. */
+        if (policy == CONFIG_ICON_PLACEMENT_IN_PLACE_CORNER) {
+            const uint32_t win_w = client->layout.geometry.cur.dim.w;
+            const uint32_t win_h = client->layout.geometry.cur.dim.h;
+            const int32_t win_mid_x = anchor->x + (int32_t) (win_w / 2u);
+            const int32_t win_mid_y = anchor->y + (int32_t) (win_h / 2u);
+
+            if (win_mid_x > (int32_t) (screen_dim.w / 2u)) {
+                base_x = anchor->x + (int32_t) win_w -
+                    (int32_t) icon_dim.w - border_twice;
+            }
+
+            if (win_mid_y > (int32_t) (screen_dim.h / 2u)) {
+                base_y = anchor->y + (int32_t) win_h -
+                    (int32_t) icon_dim.h - border_twice;
+            }
+        }
 
         if (base_x < (int32_t) margin) {
             base_x = (int32_t) margin;
@@ -403,10 +432,12 @@ void place_icon_apply(const client_td *client, desktop_td *desktop,
      * from the bottom-left corner, growing right then up.  Score every
      * free slot by its overlap with visible windows and pick the one
      * with the lowest cost instead of blindly taking the first
-     * available slot.  IN_PLACE lands here too when it was given no
-     * anchor to start from, or found nowhere free near it. */
+     * available slot.  Either in-place policy lands here too when it
+     * was given no anchor to start from, or found nowhere free near
+     * it. */
     if (policy == CONFIG_ICON_PLACEMENT_SMART ||
-            policy == CONFIG_ICON_PLACEMENT_IN_PLACE) {
+            policy == CONFIG_ICON_PLACEMENT_IN_PLACE ||
+            policy == CONFIG_ICON_PLACEMENT_IN_PLACE_CORNER) {
         uint64_t best_cost = UINT64_MAX;
         uint64_t cost;
         uint16_t s;

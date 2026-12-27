@@ -45,8 +45,8 @@
  * wins, the same convention @a drag_warp_edge_check already uses.
  *
  * @param stages Every managed stage, to resolve @p root to the one
- *                 whose configuration and viewport size govern whether
- *                 this may fire
+ *               whose configuration and viewport size govern whether
+ *               this may fire
  * @param root   Root window the motion happened on
  * @param root_x Pointer X position in root-window coordinates
  * @param root_y Pointer Y position in root-window coordinates

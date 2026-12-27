@@ -146,7 +146,7 @@ struct config_base_s {
         /** Show geometry overlay on move/resize */
         bool show_geom;
         enum config_icon_placement_e {
-            /** Bottom row, the default */
+            /** Bottom row */
             CONFIG_ICON_PLACEMENT_BOTTOM = 0,
             /** Top row */
             CONFIG_ICON_PLACEMENT_TOP,
@@ -157,9 +157,14 @@ struct config_base_s {
             /** First free slot, falling back to the bottom row when
              *  none is available */
             CONFIG_ICON_PLACEMENT_SMART,
-            /** Over the window's top-left corner, or the nearest free
-             *  spot to it when something already sits there */
-            CONFIG_ICON_PLACEMENT_IN_PLACE
+            /** Over the window's top-left corner, whatever the window's
+             *  position, or the nearest free spot to it when something
+             *  already sits there */
+            CONFIG_ICON_PLACEMENT_IN_PLACE,
+            /** Over whichever corner of the window faces the nearer
+             *  screen corner, or the nearest free spot to it when
+             *  something already sits there */
+            CONFIG_ICON_PLACEMENT_IN_PLACE_CORNER
         } placement_policy;
     } icons;
 
